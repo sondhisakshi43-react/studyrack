@@ -19,7 +19,9 @@ const quizSchema = new mongoose.Schema(
     questions: { type: [questionSchema], validate: (v) => v.length >= 5 },
     rawOutput: { type: mongoose.Schema.Types.Mixed },
     // stretch goal: shareable public link (opt-in per quiz)
-    shareId: { type: String, default: null, index: { unique: true, sparse: true } },
+    // No default: a sparse unique index skips documents WITHOUT the field, but it still
+    // indexes null, so `default: null` made every second unshared quiz a duplicate key.
+    shareId: { type: String, index: { unique: true, sparse: true } },
   },
   { timestamps: true },
 );
