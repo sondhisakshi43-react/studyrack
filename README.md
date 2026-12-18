@@ -8,8 +8,8 @@ and an agent that plans revision up to exam day.
 
 | | |
 |---|---|
-| **Live app** | `https://<your-frontend>.vercel.app` ← fill in after deploying |
-| **API** | `https://<your-api>.onrender.com/api/health` |
+| **Live app** | https://studyrac-ten.vercel.app |
+| **API** | https://studyrack-api.onrender.com/api/health (free Render instance: the first request after ~15 min idle takes about a minute) |
 | **Demo video (2–3 min)** | `<link>` |
 | **Model / provider** | Free tiers only: Google Gemini `gemini-2.5-flash` + `gemini-embedding-001`, Groq `whisper-large-v3-turbo`, browser speech synthesis (OpenAI optional) |
 | **Test credentials** | Account 1: `<email>` / `<password>` · Account 2: `<email>` / `<password>` (create both on the live app) |
