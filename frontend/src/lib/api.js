@@ -2,7 +2,11 @@
  * Thin fetch wrapper: attaches the JWT, parses JSON, normalises errors and
  * signals 401s to AuthContext so an expired session logs out cleanly.
  */
-const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/$/, '');
+// Where the API lives. Local dev: empty, Vite proxies /api to localhost:5000.
+// Production: VITE_API_URL (set in Vercel) or, if that is missing, the deployed Render API.
+// Without this fallback a production build would POST to Vercel itself, which answers 405.
+const DEFAULT_PROD_API = 'https://studyrack-api.onrender.com';
+const BASE = (import.meta.env.VITE_API_URL || (import.meta.env.PROD ? DEFAULT_PROD_API : '')).trim().replace(/\/+$/, '');
 const TOKEN_KEY = 'studyrack_token';
 
 export const apiUrl = (path) => `${BASE}${path}`;
