@@ -21,7 +21,7 @@ const schema = z.object({
   OPENAI_API_KEY: z.string().optional(),
 
   CHAT_PROVIDER: z.enum(['google', 'groq', 'openai']).default('google'),
-  CHAT_MODEL: z.string().default('gemini-2.5-flash'),
+  CHAT_MODEL: z.string().default('gemini-3.5-flash-lite'),
   EMBEDDING_PROVIDER: z.enum(['google', 'openai']).default('google'),
   EMBEDDING_MODEL: z.string().default('gemini-embedding-001'),
   // Must match your Pinecone index dimension. Changing it means re-uploading documents.
