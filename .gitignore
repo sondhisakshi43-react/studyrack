@@ -1,0 +1,25 @@
+# dependencies
+node_modules/
+
+# secrets — never commit real keys
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+coverage/
+
+# logs / OS / editor
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# local database data (built-in dev MongoDB, Chroma)
+backend/.data/
+chroma/
+chroma_data/
