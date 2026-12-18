@@ -65,6 +65,15 @@ if (!parsed.success) {
 
 export const env = parsed.data;
 env.MIN_RELEVANCE ??= env.EMBEDDING_PROVIDER === 'google' ? 0.6 : 0.3;
+
+// Google retired the 1.5 / 2.0 / 2.5 Gemini chat models for new API users (404 "no longer
+// available to new users"). A stale CHAT_MODEL in a hosting dashboard would silently break
+// every AI feature, so swap it for the current free model and say so in the logs.
+const RETIRED_GEMINI = /^gemini-(1\.5|2\.0|2\.5)-/;
+if (env.CHAT_PROVIDER === 'google' && RETIRED_GEMINI.test(env.CHAT_MODEL) && env.NODE_ENV !== 'test') {
+  console.warn(`CHAT_MODEL=${env.CHAT_MODEL} is retired by Google; using gemini-3.5-flash-lite. Update CHAT_MODEL to remove this warning.`);
+  env.CHAT_MODEL = 'gemini-3.5-flash-lite';
+}
 // "https://app.vercel.app/" and "https://app.vercel.app" must both match the browser's Origin header
 env.CLIENT_ORIGIN = env.CLIENT_ORIGIN.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean).join(',');
 export const isProd = env.NODE_ENV === 'production';
