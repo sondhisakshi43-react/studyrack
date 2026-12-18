@@ -11,7 +11,7 @@ and an agent that plans revision up to exam day.
 | **Live app** | https://studyrac-ten.vercel.app |
 | **API** | https://studyrack-api.onrender.com/api/health (free Render instance: the first request after ~15 min idle takes about a minute) |
 | **Demo video (2–3 min)** | `<link>` |
-| **Model / provider** | Free tiers only: Google Gemini `gemini-2.5-flash` + `gemini-embedding-001`, Groq `whisper-large-v3-turbo`, browser speech synthesis (OpenAI optional) |
+| **Model / provider** | Free tiers only: Google Gemini `gemini-3.5-flash-lite` + `gemini-embedding-001`, Groq `whisper-large-v3-turbo`, browser speech synthesis (OpenAI optional) |
 | **Test credentials** | Account 1: `<email>` / `<password>` · Account 2: `<email>` / `<password>` (create both on the live app) |
 
 ---
@@ -143,7 +143,7 @@ rack/
 |---|---|
 | Frontend | React 19, Vite 8, React Router 7, Tailwind CSS 4 (+ typography), `@ai-sdk/react`, react-markdown + remark-gfm, lucide-react, sonner |
 | Backend | Node ≥ 22, Express 5, Mongoose 9, Zod 4, AI SDK 7 (`ai`, `@ai-sdk/google`, `@ai-sdk/groq`, `@ai-sdk/openai`), unpdf, multer, bcryptjs, jsonwebtoken, helmet, express-rate-limit |
-| AI | Gemini `gemini-2.5-flash` (chat, structured output, agent) and `gemini-embedding-001` (768-d), Groq `whisper-large-v3-turbo` (speech-to-text), browser `speechSynthesis` (text-to-speech). Each can be switched with an env var (`CHAT_PROVIDER`, `EMBEDDING_PROVIDER`, `TRANSCRIPTION_PROVIDER`, `TTS_PROVIDER`). |
+| AI | Gemini `gemini-3.5-flash-lite` (chat, structured output, agent) and `gemini-embedding-001` (768-d), Groq `whisper-large-v3-turbo` (speech-to-text), browser `speechSynthesis` (text-to-speech). Each can be switched with an env var (`CHAT_PROVIDER`, `EMBEDDING_PROVIDER`, `TRANSCRIPTION_PROVIDER`, `TTS_PROVIDER`). |
 | Data | MongoDB Atlas · Pinecone serverless (prod) / Chroma (local) |
 | Testing | `node:test` + `mongodb-memory-server` + AI SDK mock models (real HTTP, real DB, real PDF parsing) |
 | Hosting | Vercel (frontend) · Render (API) |
@@ -192,7 +192,7 @@ Easiest: put `PINECONE_API_KEY` in `backend/.env` and run `npm run pinecone:setu
 
 | Task | Model (provider) | Why |
 |---|---|---|
-| Chat, flashcards, quizzes, agent | `gemini-2.5-flash` (Google, free tier) | Answers are constrained to retrieved text, so instruction-following, tool calling and JSON-schema output matter more than raw reasoning; Flash does all three. Swap with `CHAT_MODEL` (for example `gemini-2.5-flash-lite` for higher free limits, or `CHAT_PROVIDER=groq` with `llama-3.3-70b-versatile`). |
+| Chat, flashcards, quizzes, agent | `gemini-3.5-flash-lite` (Google, free tier) | Answers are constrained to retrieved text, so instruction-following, tool calling and JSON-schema output matter more than raw reasoning; Flash-Lite does all three and has the highest free-tier limits (Google retired the 2.5 models for new users). Swap with `CHAT_MODEL` (for example `gemini-3.5-flash`, or `CHAT_PROVIDER=groq` with `llama-3.3-70b-versatile`). |
 | Embeddings | `gemini-embedding-001` at 768 dimensions (Google, free tier) | Strong retrieval quality; 768-d vectors are a quarter of the default size, so Pinecone storage and queries stay small. Separate document/query task types improve matching. |
 | Speech-to-text | `whisper-large-v3-turbo` (Groq, free tier) | Fast Whisper; the free tier allows 20 requests/min and 2,000/day, far more than voice mode needs. |
 | Text-to-speech | Browser `speechSynthesis` | Free, instant and unlimited, with no audio upload or download. Set `TTS_PROVIDER=google` or `openai` for server voices. |

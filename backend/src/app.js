@@ -30,7 +30,7 @@ export function createApp() {
   if (env.NODE_ENV !== 'test') app.use(morgan(env.NODE_ENV === 'production' ? 'combined' : 'dev'));
 
   app.get('/api/health', (_req, res) =>
-    res.json({ ok: true, vectorStore: vectorStoreName, aiConfigured: missingKeys().length === 0 }),
+    res.json({ ok: true, vectorStore: vectorStoreName, aiConfigured: missingKeys().length === 0, chatModel: env.CHAT_MODEL }),
   );
 
   app.use('/api/auth', authRoutes);

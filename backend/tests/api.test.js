@@ -448,6 +448,16 @@ describe('Flashcards & quizzes (Zod structured output)', () => {
     await api(`/api/quizzes/${quiz.id}/share`, { token: A.token, method: 'DELETE' });
     assert.equal((await api(`/api/public/quizzes/${s.data.shareId}`)).status, 404);
   });
+
+  test('many unshared quizzes can coexist (unique share index ignores them)', async () => {
+    await mongoose.model('Quiz').syncIndexes(); // build the unique index first, as in production
+    mocks.state.structured.quiz = { title: 'Mock A', questions };
+    const a = await api('/api/quizzes/generate', { token: A.token, method: 'POST', body: { documentId: docA.id, count: 5 } });
+    mocks.state.structured.quiz = { title: 'Mock B', questions };
+    const b = await api('/api/quizzes/generate', { token: A.token, method: 'POST', body: { documentId: docA.id, count: 5 } });
+    assert.equal(a.status, 201, JSON.stringify(a.data));
+    assert.equal(b.status, 201, JSON.stringify(b.data));
+  });
 });
 
 describe('Voice mode', () => {
