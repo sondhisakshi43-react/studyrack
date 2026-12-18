@@ -1,0 +1,47 @@
+# Render Blueprint for the API (https://render.com/docs/blueprint-spec)
+# Secrets are marked sync:false — you type them in the Render dashboard, they never live in git.
+services:
+  - type: web
+    name: studyrack-api
+    runtime: node
+    plan: free # free instances sleep after ~15 min idle; the first request then takes ~1 min
+    region: oregon
+    rootDir: backend
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "24"
+      - key: CLIENT_ORIGIN
+        sync: false # e.g. https://studyrack.vercel.app
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: GOOGLE_GENERATIVE_AI_API_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: VECTOR_STORE
+        value: pinecone
+      - key: PINECONE_API_KEY
+        sync: false
+      - key: PINECONE_INDEX
+        value: studyrack
+      - key: CHAT_PROVIDER
+        value: google
+      - key: CHAT_MODEL
+        value: gemini-2.5-flash
+      - key: EMBEDDING_PROVIDER
+        value: google
+      - key: EMBEDDING_MODEL
+        value: gemini-embedding-001
+      - key: EMBEDDING_DIMENSIONS
+        value: "768"
+      - key: TRANSCRIPTION_PROVIDER
+        value: groq
+      - key: TTS_PROVIDER
+        value: browser
