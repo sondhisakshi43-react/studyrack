@@ -104,7 +104,7 @@ router.post('/', aiLimiter, async (req, res) => {
         temperature: 0.2,
         maxOutputTokens: 800,
       });
-      writer.merge(toUIMessageStream({ stream: result.stream, sendStart: false }));
+      writer.merge(toUIMessageStream({ stream: result.stream, sendStart: false, onError: streamErrorMessage }));
     },
   });
 

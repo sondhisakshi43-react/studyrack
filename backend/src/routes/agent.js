@@ -66,7 +66,8 @@ router.post('/', aiLimiter, async (req, res) => {
         temperature: 0.2,
         maxOutputTokens: 3000,
       });
-      writer.merge(toUIMessageStream({ stream: result.stream }));
+      // redactToolErrors: false keeps each tool's own error text (with its recovery hint) on the tool card
+      writer.merge(toUIMessageStream({ stream: result.stream, onError: streamErrorMessage, redactToolErrors: false }));
     },
   });
 

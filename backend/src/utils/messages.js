@@ -32,8 +32,15 @@ export function parseIncoming(body) {
 /** Map any thrown error to a short, safe message for the stream. */
 export function streamErrorMessage(err) {
   if (err?.status === 503) return err.message;
-  if (err?.statusCode === 429 || /rate limit/i.test(err?.message || '')) {
-    return 'The AI provider is rate-limiting requests. Please try again shortly.';
+  const msg = err?.message || '';
+  if (err?.statusCode === 429 || /rate limit|quota|RESOURCE_EXHAUSTED/i.test(msg)) {
+    return 'The free AI quota is used up for the moment. Please wait a minute and try again.';
+  }
+  if (err?.statusCode === 404 || /no longer available|not found/i.test(msg)) {
+    return 'The configured AI model is not available. The server admin needs to update CHAT_MODEL.';
+  }
+  if (err?.statusCode === 401 || err?.statusCode === 403 || /api key/i.test(msg)) {
+    return 'The AI provider rejected the server API key. The server admin needs to check it.';
   }
   return 'Something went wrong while generating the answer. Please try again.';
 }
